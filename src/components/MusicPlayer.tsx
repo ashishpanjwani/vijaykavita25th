@@ -1,32 +1,89 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { CelebrationMusicPlayer } from "@/lib/celebrationMusic";
+
+const TRACK_SRC = "/music/all-night.mp3";
+const TARGET_VOLUME = 0.65;
 
 export function MusicPlayer() {
-  const playerRef = useRef<CelebrationMusicPlayer | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const fadeTimerRef = useRef<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const clearFade = () => {
+    if (fadeTimerRef.current !== null) {
+      window.clearInterval(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
+  };
+
   useEffect(() => {
-    const player = new CelebrationMusicPlayer();
-    playerRef.current = player;
+    const audio = new Audio(TRACK_SRC);
+    audio.loop = true;
+    audio.preload = "metadata";
+    audio.volume = 0;
+    audioRef.current = audio;
+
+    const handleEnded = () => setIsPlaying(false);
+    const handlePause = () => setIsPlaying(false);
+    const handlePlay = () => setIsPlaying(true);
+
+    audio.addEventListener("ended", handleEnded);
+    audio.addEventListener("pause", handlePause);
+    audio.addEventListener("play", handlePlay);
 
     return () => {
-      player.dispose();
-      playerRef.current = null;
+      clearFade();
+      audio.removeEventListener("ended", handleEnded);
+      audio.removeEventListener("pause", handlePause);
+      audio.removeEventListener("play", handlePlay);
+      audio.pause();
+      audio.src = "";
+      audioRef.current = null;
     };
   }, []);
 
-  const handleToggle = async () => {
-    const player = playerRef.current;
-    if (!player) return;
+  const fadeVolume = (
+    audio: HTMLAudioElement,
+    to: number,
+    durationMs: number,
+    onDone?: () => void
+  ) => {
+    clearFade();
+    const start = audio.volume;
+    const steps = 16;
+    const intervalMs = Math.max(15, Math.floor(durationMs / steps));
+    let step = 0;
 
-    if (player.isPlaying()) {
-      player.stop();
+    fadeTimerRef.current = window.setInterval(() => {
+      step += 1;
+      const progress = Math.min(1, step / steps);
+      audio.volume = Math.max(0, Math.min(1, start + (to - start) * progress));
+      if (progress >= 1) {
+        clearFade();
+        if (onDone) onDone();
+      }
+    }, intervalMs);
+  };
+
+  const handleToggle = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      fadeVolume(audio, 0, 320, () => {
+        audio.pause();
+      });
       setIsPlaying(false);
     } else {
-      await player.start();
-      setIsPlaying(true);
+      try {
+        audio.volume = 0;
+        await audio.play();
+        setIsPlaying(true);
+        fadeVolume(audio, TARGET_VOLUME, 750);
+      } catch {
+        setIsPlaying(false);
+      }
     }
   };
 
@@ -71,7 +128,7 @@ export function MusicPlayer() {
           </svg>
         )}
         <span className="font-label text-label-sm uppercase tracking-wider">
-          {isPlaying ? "Music On" : "Play Music"}
+          {isPlaying ? "All Night · Playing" : "Play Music"}
         </span>
       </button>
     </div>
