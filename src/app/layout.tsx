@@ -23,10 +23,31 @@ const sourceCodePro = Source_Code_Pro({
   display: "swap",
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Vijay & Kavita — 25th Wedding Anniversary",
   description:
     "Celebrating 25 years of togetherness for Vijay & Kavita. Join us on Dec 28–29, 2026 in Bilaspur, Chhattisgarh.",
+  openGraph: {
+    title: "Vijay & Kavita — 25th Wedding Anniversary",
+    description:
+      "25 Years of Togetherness · Join us for two nights of celebration on Dec 28–29, 2026 in Bilaspur.",
+    type: "website",
+    locale: "en_IN",
+    siteName: "Vijay & Kavita 25th Anniversary",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vijay & Kavita — 25th Wedding Anniversary",
+    description:
+      "25 Years of Togetherness · Dec 28–29, 2026 · Bilaspur, Chhattisgarh.",
+  },
 };
 
 export default function RootLayout({
