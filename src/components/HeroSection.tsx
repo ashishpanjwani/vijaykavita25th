@@ -19,11 +19,11 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="w-full bg-light-surface border-b-2 border-light-primary"
+      className="w-full bg-light-surface border-b-2 border-light-primary overflow-hidden"
     >
       <div className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-xl pt-gutter-md md:pt-gutter-xl pb-gutter-xl md:pb-section">
         {/* Invocation Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-gutter-xs md:gap-gutter-md pb-gutter-sm md:pb-gutter-lg border-b border-light-outline-variant">
+        <div className="animate-editorial-enter flex flex-wrap items-center justify-between gap-gutter-xs md:gap-gutter-md pb-gutter-sm md:pb-gutter-lg border-b border-light-outline-variant">
           <p className="font-label text-label-md text-light-primary uppercase tracking-widest">
             Shree Ganeshay Namah
           </p>
@@ -37,10 +37,13 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
 
         {/* Mobile Poster-First Layout (< md) */}
         <div className="md:hidden pt-gutter-md flex flex-col gap-gutter-md">
-          <div className="rounded-md bg-light-primary p-gutter-sm border-2 border-light-primary flex flex-col gap-gutter-sm">
+          <div
+            style={{ animationDelay: "80ms" }}
+            className="animate-editorial-enter rounded-md bg-light-primary p-gutter-sm border-2 border-light-primary flex flex-col gap-gutter-sm"
+          >
             <div className="flex items-center justify-between gap-gutter-xs px-gutter-xs">
               <span className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md uppercase tabular-nums">
-                <FilledHeartIcon className="w-3.5 h-3.5 fill-on-accent" />
+                <FilledHeartIcon className="w-3.5 h-3.5 fill-on-accent animate-heart-beat" />
                 <span>25th Anniversary</span>
               </span>
               <span className="font-label text-label-md text-light-on-primary uppercase tabular-nums">
@@ -48,11 +51,13 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
               </span>
             </div>
 
-            <img
-              src="/images/couple-portrait.png"
-              alt="Vijay and Kavita smiling together under an umbrella"
-              className="w-full aspect-[4/3] object-cover object-bottom rounded-sm"
-            />
+            <div className="overflow-hidden rounded-sm">
+              <img
+                src="/images/couple-portrait.png"
+                alt="Vijay and Kavita smiling together under an umbrella"
+                className="w-full aspect-[4/3] object-cover object-bottom transition-transform duration-500 ease-surface-enter hover:scale-[1.03]"
+              />
+            </div>
 
             <div className="px-gutter-xs pb-gutter-xs flex flex-col gap-gutter-xs">
               <h1 className="font-headline text-display-xl-mobile text-light-on-primary uppercase">
@@ -64,22 +69,28 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
             </div>
           </div>
 
-          <p className="font-body text-body-md text-light-on-surface-variant italic text-pretty border-l-4 border-accent pl-gutter-md">
+          <p
+            style={{ animationDelay: "160ms" }}
+            className="animate-editorial-enter font-body text-body-md text-light-on-surface-variant italic text-pretty border-l-4 border-accent pl-gutter-md"
+          >
             (and yes, they’re still not tired of each other!)
           </p>
 
-          <div className="grid grid-cols-[1fr_auto] gap-gutter-sm items-center">
+          <div
+            style={{ animationDelay: "220ms" }}
+            className="animate-editorial-enter grid grid-cols-[1fr_auto] gap-gutter-sm items-center"
+          >
             <button
               type="button"
               onClick={onOpenRsvp}
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-full border-2 border-light-primary bg-light-primary text-light-on-primary font-body font-semibold hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-full border-2 border-light-primary bg-light-primary text-light-on-primary font-body font-semibold hover:bg-light-primary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span className="font-body text-label-lg">Confirm Presence</span>
             </button>
 
             <a
               href="#schedule"
-              className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-full bg-accent text-on-accent font-body font-semibold border-2 border-light-primary hover:bg-light-secondary-container active:scale-95 transition-transform duration-state-change ease-state-change"
+              className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-full bg-accent text-on-accent font-body font-semibold border-2 border-light-primary hover:bg-light-secondary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change"
             >
               <span className="font-body text-label-lg">Lineup</span>
               <ArrowDownIcon className="w-4 h-4" />
@@ -90,9 +101,12 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
         {/* Desktop Editorial Spread Layout (md+) */}
         <div className="hidden md:grid pt-gutter-xl grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-center">
           <div className="xl:col-span-7 flex flex-col gap-gutter-lg">
-            <div className="inline-flex flex-wrap items-center gap-gutter-sm">
+            <div
+              style={{ animationDelay: "70ms" }}
+              className="animate-editorial-enter inline-flex flex-wrap items-center gap-gutter-sm"
+            >
               <span className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md uppercase">
-                <FilledHeartIcon className="w-3.5 h-3.5 fill-on-accent" />
+                <FilledHeartIcon className="w-3.5 h-3.5 fill-on-accent animate-heart-beat" />
                 <span>25th Wedding Anniversary</span>
               </span>
               <span className="px-gutter-md py-gutter-xs rounded-full border-2 border-light-primary text-light-primary font-label text-label-md uppercase">
@@ -100,11 +114,17 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
               </span>
             </div>
 
-            <h1 className="font-headline text-display-xl text-light-primary uppercase text-balance">
+            <h1
+              style={{ animationDelay: "140ms" }}
+              className="animate-editorial-enter font-headline text-display-xl text-light-primary uppercase text-balance"
+            >
               Vijay &amp; Kavita
             </h1>
 
-            <div className="border-t-4 border-light-primary pt-gutter-md flex flex-col gap-gutter-sm max-w-prose">
+            <div
+              style={{ animationDelay: "210ms" }}
+              className="animate-editorial-enter border-t-4 border-light-primary pt-gutter-md flex flex-col gap-gutter-sm max-w-prose"
+            >
               <p className="font-body text-headline-md text-light-on-surface">
                 25 Years of Togetherness
               </p>
@@ -113,11 +133,14 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <div
+              style={{ animationDelay: "280ms" }}
+              className="animate-editorial-enter flex flex-wrap items-center gap-gutter-md pt-gutter-sm"
+            >
               <button
                 type="button"
                 onClick={onOpenRsvp}
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full border-2 border-light-primary bg-light-primary text-light-on-primary font-body font-semibold hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full border-2 border-light-primary bg-light-primary text-light-on-primary font-body font-semibold hover:bg-light-primary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
                 <span className="font-body text-label-lg">
                   Confirm Your Presence
@@ -126,7 +149,7 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
 
               <a
                 href="#schedule"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-accent text-on-accent font-body font-semibold border-2 border-light-primary hover:bg-light-secondary-container active:scale-95 transition-transform duration-state-change ease-state-change"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-accent text-on-accent font-body font-semibold border-2 border-light-primary hover:bg-light-secondary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change"
               >
                 <span className="font-body text-label-lg">
                   Explore Two-Night Lineup
@@ -135,16 +158,21 @@ export function HeroSection({ onOpenRsvp }: HeroSectionProps) {
             </div>
           </div>
 
-          <div className="xl:col-span-5 relative">
-            <div className="rounded-md bg-light-primary p-gutter-sm border-2 border-light-primary">
-              <img
-                src="/images/couple-portrait.png"
-                alt="Vijay and Kavita smiling together under an umbrella"
-                className="w-full aspect-[4/3] object-cover object-bottom rounded-sm"
-              />
+          <div
+            style={{ animationDelay: "180ms" }}
+            className="animate-editorial-enter xl:col-span-5 relative"
+          >
+            <div className="group rounded-md bg-light-primary p-gutter-sm border-2 border-light-primary transition-transform duration-300 ease-surface-enter hover:-translate-y-1">
+              <div className="overflow-hidden rounded-sm">
+                <img
+                  src="/images/couple-portrait.png"
+                  alt="Vijay and Kavita smiling together under an umbrella"
+                  className="w-full aspect-[4/3] object-cover object-bottom transition-transform duration-500 ease-surface-enter group-hover:scale-[1.03]"
+                />
+              </div>
               <div className="pt-gutter-sm px-gutter-xs flex items-center justify-between gap-gutter-sm text-light-on-primary">
                 <span className="font-label text-label-md uppercase inline-flex items-center gap-1.5">
-                  <FilledHeartIcon className="w-3.5 h-3.5 fill-accent" />
+                  <FilledHeartIcon className="w-3.5 h-3.5 fill-accent animate-heart-beat" />
                   Edition No. 25
                 </span>
                 <span className="font-label text-label-md text-accent uppercase tabular-nums">

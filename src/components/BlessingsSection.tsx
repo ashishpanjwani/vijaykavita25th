@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { BlessingEntry, INITIAL_BLESSINGS } from "@/data/anniversary";
 import { HeartIcon } from "./Icons";
+import { Reveal } from "./Reveal";
 
 const STORAGE_KEY = "vijaykavita25_wishes";
 
@@ -122,7 +123,7 @@ export function BlessingsSection() {
       className="w-full border-b-2 border-light-primary bg-light-surface-container"
     >
       <div className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md md:gap-gutter-lg pb-gutter-lg md:pb-gutter-xl">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md md:gap-gutter-lg pb-gutter-lg md:pb-gutter-xl">
           <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
             <span className="font-label text-label-md text-light-secondary uppercase">
               Chapter 04 · Guestbook
@@ -135,9 +136,12 @@ export function BlessingsSection() {
             Drop a toast, memory, or blessing for Vijay &amp; Kavita ahead of
             the celebrations.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-start">
+        <Reveal
+          delayMs={80}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-start"
+        >
           <form
             onSubmit={handleSubmit}
             className="lg:col-span-5 rounded-md bg-light-surface p-gutter-md md:p-gutter-lg border-2 border-light-primary flex flex-col gap-gutter-md"
@@ -157,7 +161,7 @@ export function BlessingsSection() {
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
                 placeholder="e.g. Rohan & Priya"
-                className="w-full rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-0"
+                className="w-full rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-0 transition-colors duration-state-change"
               />
             </div>
 
@@ -176,7 +180,7 @@ export function BlessingsSection() {
                 value={guestNote}
                 onChange={(e) => setGuestNote(e.target.value)}
                 placeholder="Happy 25th! Wishing you decades more of laughter..."
-                className="w-full rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-0"
+                className="w-full rounded-sm border-2 border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-0 transition-colors duration-state-change"
               />
             </div>
 
@@ -192,7 +196,7 @@ export function BlessingsSection() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body font-semibold hover:bg-light-primary-container active:scale-95 disabled:opacity-60 transition-transform duration-state-change ease-state-change"
+              className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body font-semibold hover:bg-light-primary-container hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 transition-all duration-state-change ease-state-change"
             >
               <HeartIcon className="w-[18px] h-[18px]" />
               <span className="font-body text-label-lg">
@@ -207,8 +211,8 @@ export function BlessingsSection() {
                 key={wish.id}
                 className={
                   wish.isUserAdded
-                    ? "h-full rounded-md bg-accent text-on-accent p-gutter-md md:p-gutter-lg border-t-4 border-light-primary flex flex-col justify-between gap-gutter-sm md:gap-gutter-md"
-                    : "h-full rounded-md bg-light-surface p-gutter-md md:p-gutter-lg border-t-4 border-light-primary flex flex-col justify-between gap-gutter-sm md:gap-gutter-md"
+                    ? "animate-card-pop h-full rounded-md bg-accent text-on-accent p-gutter-md md:p-gutter-lg border-t-4 border-light-primary flex flex-col justify-between gap-gutter-sm md:gap-gutter-md transition-transform duration-200 ease-surface-enter hover:-translate-y-1"
+                    : "h-full rounded-md bg-light-surface p-gutter-md md:p-gutter-lg border-t-4 border-light-primary flex flex-col justify-between gap-gutter-sm md:gap-gutter-md transition-transform duration-200 ease-surface-enter hover:-translate-y-1"
                 }
               >
                 <p
@@ -232,7 +236,7 @@ export function BlessingsSection() {
               </article>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

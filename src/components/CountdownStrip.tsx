@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { EVENT_TARGET_ISO } from "@/data/anniversary";
+import { Reveal } from "./Reveal";
 
 interface TimeLeft {
   days: string;
@@ -54,7 +55,7 @@ export function CountdownStrip() {
       aria-label="Countdown to the 25th Anniversary Gala"
       className="w-full border-b-2 border-light-primary bg-light-primary text-light-on-primary"
     >
-      <div className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md md:gap-gutter-lg">
+      <Reveal className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md md:gap-gutter-lg">
         <div className="flex items-center justify-between lg:flex-col lg:items-start lg:gap-gutter-xs">
           <span className="font-label text-label-md text-accent uppercase tracking-widest">
             <span className="md:hidden">Countdown to Gala</span>
@@ -76,8 +77,8 @@ export function CountdownStrip() {
               key={unit.key}
               className={
                 unit.highlight
-                  ? "rounded-md bg-accent text-on-accent border-t-4 border-light-on-primary py-gutter-sm md:px-gutter-md flex flex-col items-center justify-center min-w-[68px] sm:min-w-[96px]"
-                  : "rounded-md bg-light-primary-container border-t-4 border-accent py-gutter-sm md:px-gutter-md flex flex-col items-center justify-center min-w-[68px] sm:min-w-[96px]"
+                  ? "rounded-md bg-accent text-on-accent border-t-4 border-light-on-primary py-gutter-sm md:px-gutter-md flex flex-col items-center justify-center min-w-[68px] sm:min-w-[96px] transition-transform duration-200 ease-surface-enter hover:-translate-y-1"
+                  : "rounded-md bg-light-primary-container border-t-4 border-accent py-gutter-sm md:px-gutter-md flex flex-col items-center justify-center min-w-[68px] sm:min-w-[96px] transition-transform duration-200 ease-surface-enter hover:-translate-y-1"
               }
             >
               <span
@@ -101,7 +102,7 @@ export function CountdownStrip() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

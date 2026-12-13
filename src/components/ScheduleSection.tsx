@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { SCHEDULE_EVENTS } from "@/data/anniversary";
 import { CelebrationIcon, MapPinIcon, SparkleIcon } from "./Icons";
+import { Reveal } from "./Reveal";
 
 function GalaIllustration() {
   return (
@@ -22,6 +23,7 @@ function GalaIllustration() {
         strokeWidth="2"
         strokeDasharray="6 8"
         opacity="0.35"
+        className="animate-spin-slow"
       />
       <circle cx="220" cy="160" r="102" stroke="#E8C170" strokeWidth="3" />
       <circle cx="220" cy="160" r="74" stroke="#9E1B1B" strokeWidth="2.5" />
@@ -37,53 +39,71 @@ function GalaIllustration() {
         strokeWidth="2.5"
         strokeLinecap="round"
       />
-      <line x1="88" y1="16" x2="88" y2="92" stroke="#9E1B1B" strokeWidth="2" />
-      <circle
-        cx="88"
-        cy="52"
-        r="10"
-        fill="#E8C170"
-        stroke="#9E1B1B"
-        strokeWidth="2"
-      />
-      <polygon points="88,78 98,94 88,110 78,94" fill="#9E1B1B" />
-      <line
-        x1="352"
-        y1="16"
-        x2="352"
-        y2="92"
-        stroke="#9E1B1B"
-        strokeWidth="2"
-      />
-      <circle
-        cx="352"
-        cy="52"
-        r="10"
-        fill="#EADAC6"
-        stroke="#9E1B1B"
-        strokeWidth="2"
-      />
-      <polygon
-        points="352,78 362,94 352,110 342,94"
-        fill="#E8C170"
-        stroke="#9E1B1B"
-        strokeWidth="2"
-      />
+      <g className="animate-float-gentle">
+        <line
+          x1="88"
+          y1="16"
+          x2="88"
+          y2="92"
+          stroke="#9E1B1B"
+          strokeWidth="2"
+        />
+        <circle
+          cx="88"
+          cy="52"
+          r="10"
+          fill="#E8C170"
+          stroke="#9E1B1B"
+          strokeWidth="2"
+        />
+        <polygon points="88,78 98,94 88,110 78,94" fill="#9E1B1B" />
+      </g>
+      <g
+        style={{ animationDelay: "1.1s" }}
+        className="animate-float-gentle"
+      >
+        <line
+          x1="352"
+          y1="16"
+          x2="352"
+          y2="92"
+          stroke="#9E1B1B"
+          strokeWidth="2"
+        />
+        <circle
+          cx="352"
+          cy="52"
+          r="10"
+          fill="#EADAC6"
+          stroke="#9E1B1B"
+          strokeWidth="2"
+        />
+        <polygon
+          points="352,78 362,94 352,110 342,94"
+          fill="#E8C170"
+          stroke="#9E1B1B"
+          strokeWidth="2"
+        />
+      </g>
       {/* Center Heart Celebration Emblem */}
       <circle cx="220" cy="160" r="46" fill="#9E1B1B" />
       <path
         d="M220 182 C204 168, 194 158, 194 146 C194 138, 200 132, 208 132 C213 132, 217 135, 220 139 C223 135, 227 132, 232 132 C240 132, 246 138, 246 146 C246 158, 236 168, 220 182 Z"
         fill="#E8C170"
+        className="animate-heart-beat"
       />
       <path
         d="M138 64 L142 78 L156 82 L142 86 L138 100 L134 86 L120 82 L134 78 Z"
         fill="#9E1B1B"
+        className="animate-twinkle"
       />
       <path
         d="M302 216 L306 230 L320 234 L306 238 L302 252 L298 238 L284 234 L298 230 Z"
         fill="#E8C170"
         stroke="#9E1B1B"
         strokeWidth="1.5"
+        style={{ animationDelay: "1.4s" }}
+        className="animate-twinkle"
       />
       <circle
         cx="116"
@@ -123,19 +143,22 @@ function SatsangIllustration() {
         strokeWidth="2"
         strokeDasharray="4 8"
         opacity="0.4"
+        className="animate-spin-slow"
       />
       <circle cx="220" cy="140" r="88" stroke="#E8C170" strokeWidth="3" />
       <circle cx="220" cy="140" r="58" stroke="#EADAC6" strokeWidth="2" />
-      <path
-        d="M220 56 C246 96, 250 132, 220 156 C190 132, 194 96, 220 56 Z"
-        fill="#E8C170"
-        stroke="#9E1B1B"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M220 88 C234 112, 236 134, 220 150 C204 134, 206 112, 220 88 Z"
-        fill="#FFFDF9"
-      />
+      <g className="animate-flame-flicker">
+        <path
+          d="M220 56 C246 96, 250 132, 220 156 C190 132, 194 96, 220 56 Z"
+          fill="#E8C170"
+          stroke="#9E1B1B"
+          strokeWidth="2.5"
+        />
+        <path
+          d="M220 88 C234 112, 236 134, 220 150 C204 134, 206 112, 220 88 Z"
+          fill="#FFFDF9"
+        />
+      </g>
       <path
         d="M148 168 Q220 156 292 168 L272 204 Q220 218 168 204 Z"
         fill="#9E1B1B"
@@ -178,12 +201,15 @@ function SatsangIllustration() {
       <path
         d="M104 92 L108 104 L120 108 L108 112 L104 124 L100 112 L88 108 L100 104 Z"
         fill="#9E1B1B"
+        className="animate-twinkle"
       />
       <path
         d="M336 92 L340 104 L352 108 L340 112 L336 124 L332 112 L320 108 L332 104 Z"
         fill="#E8C170"
         stroke="#9E1B1B"
         strokeWidth="1.5"
+        style={{ animationDelay: "1.4s" }}
+        className="animate-twinkle"
       />
     </svg>
   );
@@ -210,7 +236,7 @@ export function ScheduleSection() {
       className="w-full border-b-2 border-light-primary bg-light-surface-container-low"
     >
       <div className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md md:gap-gutter-lg pb-gutter-lg md:pb-gutter-xl">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md md:gap-gutter-lg pb-gutter-lg md:pb-gutter-xl">
           <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
             <span className="font-label text-label-md text-light-secondary uppercase">
               Chapter 02 · The Itinerary
@@ -240,8 +266,8 @@ export function ScheduleSection() {
                   onClick={() => setActiveTab(ev.id)}
                   className={
                     isActive
-                      ? "cursor-pointer inline-flex items-center justify-center gap-gutter-xs px-gutter-sm md:px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change"
-                      : "cursor-pointer inline-flex items-center justify-center gap-gutter-xs px-gutter-sm md:px-gutter-lg py-gutter-sm rounded-full bg-transparent text-light-on-surface hover:bg-light-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
+                      ? "cursor-pointer inline-flex items-center justify-center gap-gutter-xs px-gutter-sm md:px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-all duration-state-change ease-state-change"
+                      : "cursor-pointer inline-flex items-center justify-center gap-gutter-xs px-gutter-sm md:px-gutter-lg py-gutter-sm rounded-full bg-transparent text-light-on-surface hover:bg-light-surface-container font-body text-label-lg transition-all duration-state-change ease-state-change"
                   }
                 >
                   {ev.id === "gala" ? (
@@ -255,15 +281,16 @@ export function ScheduleSection() {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         {/* Active Event Panel */}
         <div
+          key={activeEvent.id}
           role="tabpanel"
           id={`panel-${activeEvent.id}`}
           aria-labelledby={`tab-${activeEvent.id}`}
           tabIndex={0}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md md:gap-gutter-xl items-stretch"
+          className="animate-panel-switch grid grid-cols-1 lg:grid-cols-12 gap-gutter-md md:gap-gutter-xl items-stretch"
         >
           <div
             className={
@@ -369,11 +396,11 @@ export function ScheduleSection() {
                 rel="noopener noreferrer"
                 className={
                   isGala
-                    ? "w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-accent text-on-accent font-body font-semibold hover:bg-light-secondary-container active:scale-95 transition-transform duration-state-change ease-state-change"
-                    : "w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body font-semibold hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change"
+                    ? "group w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-accent text-on-accent font-body font-semibold hover:bg-light-secondary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change"
+                    : "group w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body font-semibold hover:bg-light-primary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change"
                 }
               >
-                <MapPinIcon className="w-[18px] h-[18px]" />
+                <MapPinIcon className="w-[18px] h-[18px] transition-transform duration-state-change group-hover:-translate-y-0.5" />
                 <span className="font-body text-label-lg">Google Maps</span>
               </a>
             </div>
