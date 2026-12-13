@@ -10,6 +10,7 @@ export function MusicPlayer() {
   const fadeTimerRef = useRef<number | null>(null);
   const userPausedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isUserMuted, setIsUserMuted] = useState(false);
 
   const clearFade = useCallback(() => {
     if (fadeTimerRef.current !== null) {
@@ -63,27 +64,29 @@ export function MusicPlayer() {
     audio.addEventListener("play", handlePlay);
 
     const removeUnlockListeners = () => {
-      window.removeEventListener("pointerdown", unlockAndPlay);
-      window.removeEventListener("touchstart", unlockAndPlay);
-      window.removeEventListener("keydown", unlockAndPlay);
+      window.removeEventListener("click", unlockAndPlay, true);
+      window.removeEventListener("touchend", unlockAndPlay, true);
+      window.removeEventListener("pointerup", unlockAndPlay, true);
+      window.removeEventListener("keydown", unlockAndPlay, true);
     };
 
-    const tryAutoPlay = async () => {
-      if (userPausedRef.current || !audio.paused) return true;
-      try {
-        audio.volume = 0;
-        await audio.play();
-        setIsPlaying(true);
-        fadeVolume(audio, TARGET_VOLUME, 900);
-        removeUnlockListeners();
-        return true;
-      } catch {
-        return false;
-      }
+    const tryAutoPlay = () => {
+      if (userPausedRef.current || !audio.paused) return Promise.resolve(true);
+      audio.volume = 0;
+      const playPromise = audio.play();
+      if (!playPromise) return Promise.resolve(false);
+
+      return playPromise
+        .then(() => {
+          setIsPlaying(true);
+          fadeVolume(audio, TARGET_VOLUME, 850);
+          removeUnlockListeners();
+          return true;
+        })
+        .catch(() => false);
     };
 
     function unlockAndPlay(event: Event) {
-      // If user clicked the music toggle button itself, let handleToggle manage it
       const target = event.target as HTMLElement | null;
       if (target && target.closest("[data-music-toggle]")) {
         removeUnlockListeners();
@@ -92,15 +95,26 @@ export function MusicPlayer() {
       void tryAutoPlay();
     }
 
-    // Attempt immediate playback on page load; if blocked by browser policy,
-    // automatically start on the visitor's first tap, click, or key press.
+    // Attempt immediate autoplay; if blocked by browser policy, capture the
+    // very first click/tap/keypress anywhere on the page to start playback.
     void tryAutoPlay().then((started) => {
       if (!started && !userPausedRef.current) {
-        window.addEventListener("pointerdown", unlockAndPlay, {
+        window.addEventListener("click", unlockAndPlay, {
+          capture: true,
           passive: true,
         });
-        window.addEventListener("touchstart", unlockAndPlay, { passive: true });
-        window.addEventListener("keydown", unlockAndPlay, { passive: true });
+        window.addEventListener("touchend", unlockAndPlay, {
+          capture: true,
+          passive: true,
+        });
+        window.addEventListener("pointerup", unlockAndPlay, {
+          capture: true,
+          passive: true,
+        });
+        window.addEventListener("keydown", unlockAndPlay, {
+          capture: true,
+          passive: true,
+        });
       }
     });
 
@@ -122,12 +136,14 @@ export function MusicPlayer() {
 
     if (!audio.paused) {
       userPausedRef.current = true;
+      setIsUserMuted(true);
       fadeVolume(audio, 0, 320, () => {
         audio.pause();
       });
       setIsPlaying(false);
     } else {
       userPausedRef.current = false;
+      setIsUserMuted(false);
       try {
         audio.volume = 0;
         await audio.play();
@@ -149,13 +165,25 @@ export function MusicPlayer() {
         aria-label={
           isPlaying ? "Pause celebration music" : "Play celebration music"
         }
-        title={isPlaying ? "Pause music" : "Play music"}
-        className={
+        title={
           isPlaying
-            ? "cursor-pointer w-11 h-11 inline-flex items-center justify-center rounded-full bg-light-primary text-accent border-2 border-accent shadow-lg hover:bg-light-primary-container hover:scale-105 active:scale-95 transition-all duration-state-change ease-state-change"
-            : "cursor-pointer w-11 h-11 inline-flex items-center justify-center rounded-full bg-accent text-on-accent border-2 border-light-primary shadow-lg hover:bg-light-secondary-container hover:scale-105 active:scale-95 transition-all duration-state-change ease-state-change"
+            ? "Pause music"
+            : isUserMuted
+              ? "Play music"
+              : "Tap to play music"
+        }
+        className={
+          isUserMuted
+            ? "cursor-pointer w-11 h-11 inline-flex items-center justify-center rounded-full bg-accent text-on-accent border-2 border-light-primary shadow-lg hover:bg-light-secondary-container hover:scale-105 active:scale-95 transition-all duration-state-change ease-state-change"
+            : "relative cursor-pointer w-11 h-11 inline-flex items-center justify-center rounded-full bg-light-primary text-accent border-2 border-accent shadow-lg hover:bg-light-primary-container hover:scale-105 active:scale-95 transition-all duration-state-change ease-state-change"
         }
       >
+        {!isPlaying && !isUserMuted && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full border-2 border-accent animate-ping opacity-45"
+          />
+        )}
         {isPlaying ? (
           <span
             className="inline-flex items-end justify-center gap-[3px] h-4 w-4"
@@ -165,7 +193,7 @@ export function MusicPlayer() {
             <span className="w-[3px] bg-accent rounded-full animate-eq-2" />
             <span className="w-[3px] bg-accent rounded-full animate-eq-3" />
           </span>
-        ) : (
+        ) : isUserMuted ? (
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -180,6 +208,21 @@ export function MusicPlayer() {
             <circle cx="6" cy="18" r="3" />
             <circle cx="18" cy="16" r="3" />
             <line x1="2" y1="2" x2="22" y2="22" />
+          </svg>
+        ) : (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-5 h-5"
+            aria-hidden="true"
+          >
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
           </svg>
         )}
       </button>
