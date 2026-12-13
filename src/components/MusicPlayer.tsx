@@ -140,7 +140,7 @@ export function MusicPlayer() {
   };
 
   return (
-    <div className="fixed bottom-gutter-md right-gutter-md z-40">
+    <div className="fixed bottom-4 left-4 z-40">
       <button
         type="button"
         data-music-toggle
@@ -149,15 +149,16 @@ export function MusicPlayer() {
         aria-label={
           isPlaying ? "Pause celebration music" : "Play celebration music"
         }
+        title={isPlaying ? "Pause music" : "Play music"}
         className={
           isPlaying
-            ? "cursor-pointer inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-accent shadow-lg hover:bg-light-primary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change"
-            : "cursor-pointer inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-accent text-on-accent border-2 border-light-primary shadow-lg hover:bg-light-secondary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change"
+            ? "cursor-pointer w-11 h-11 inline-flex items-center justify-center rounded-full bg-light-primary text-accent border-2 border-accent shadow-lg hover:bg-light-primary-container hover:scale-105 active:scale-95 transition-all duration-state-change ease-state-change"
+            : "cursor-pointer w-11 h-11 inline-flex items-center justify-center rounded-full bg-accent text-on-accent border-2 border-light-primary shadow-lg hover:bg-light-secondary-container hover:scale-105 active:scale-95 transition-all duration-state-change ease-state-change"
         }
       >
         {isPlaying ? (
           <span
-            className="inline-flex items-end gap-[3px] h-3.5 w-3.5"
+            className="inline-flex items-end justify-center gap-[3px] h-4 w-4"
             aria-hidden="true"
           >
             <span className="w-[3px] bg-accent rounded-full animate-eq-1" />
@@ -172,17 +173,15 @@ export function MusicPlayer() {
             strokeWidth={2.2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="w-4 h-4"
+            className="w-5 h-5"
             aria-hidden="true"
           >
             <path d="M9 18V5l12-2v13" />
             <circle cx="6" cy="18" r="3" />
             <circle cx="18" cy="16" r="3" />
+            <line x1="2" y1="2" x2="22" y2="22" />
           </svg>
         )}
-        <span className="font-label text-label-sm uppercase tracking-wider">
-          {isPlaying ? "All Night · Playing" : "Play Music"}
-        </span>
       </button>
     </div>
   );

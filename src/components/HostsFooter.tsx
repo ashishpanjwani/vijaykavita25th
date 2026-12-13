@@ -14,7 +14,7 @@ export function HostsFooter({ onOpenRsvp }: HostsFooterProps) {
       id="hosts"
       className="w-full bg-light-primary text-light-on-primary"
     >
-      <div className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
+      <div className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-xl pt-gutter-xl pb-20 md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
         <Reveal className="flex flex-col gap-gutter-sm md:gap-gutter-md max-w-2xl">
           <span className="font-label text-label-md text-accent uppercase">
             Chapter 05 · With Warm Regards
