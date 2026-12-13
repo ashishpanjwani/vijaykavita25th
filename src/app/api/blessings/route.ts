@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
-import { list, put } from "@vercel/blob";
+import {
+  BlobAccessError,
+  BlobError,
+  get,
+  list,
+  put,
+} from "@vercel/blob";
 import type { BlessingEntry } from "@/data/anniversary";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +22,28 @@ function isBlobConfigured(): boolean {
   return Boolean(
     process.env.BLOB_READ_WRITE_TOKEN || process.env.VERCEL_OIDC_TOKEN
   );
+}
+
+async function putWithAutoAccess(pathname: string, body: string) {
+  const baseOptions = {
+    addRandomSuffix: true,
+    contentType: "application/json",
+    cacheControlMaxAge: 60,
+  };
+
+  try {
+    return await put(pathname, body, { ...baseOptions, access: "public" });
+  } catch (err) {
+    const isPrivateStoreMismatch =
+      err instanceof BlobAccessError ||
+      (err instanceof BlobError && /private|access/i.test(err.message));
+
+    if (!isPrivateStoreMismatch) {
+      throw err;
+    }
+
+    return await put(pathname, body, { ...baseOptions, access: "private" });
+  }
 }
 
 export async function GET() {
@@ -35,9 +63,16 @@ export async function GET() {
 
     const results = await Promise.allSettled(
       sorted.map(async (blob) => {
-        const res = await fetch(blob.url, { cache: "no-store" });
-        if (!res.ok) return null;
-        const data = (await res.json()) as Partial<StoredBlessing>;
+        const access = blob.url.includes(".private.blob.")
+          ? "private"
+          : "public";
+        const result = await get(blob.url, { access, useCache: false });
+        if (!result || result.statusCode !== 200 || !result.stream) {
+          return null;
+        }
+        const data = (await new Response(
+          result.stream
+        ).json()) as Partial<StoredBlessing>;
         if (!data.author || !data.message) return null;
         return {
           id: data.id ?? blob.pathname,
@@ -108,13 +143,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await put(`${BLOB_PREFIX}${wish.id}.json`, JSON.stringify(wish), {
-      access: "public",
-      addRandomSuffix: true,
-      contentType: "application/json",
-      cacheControlMaxAge: 60,
-    });
-
+    await putWithAutoAccess(`${BLOB_PREFIX}${wish.id}.json`, JSON.stringify(wish));
     return NextResponse.json({ configured: true, wish }, { status: 201 });
   } catch (err) {
     console.error("Failed to save blessing to Vercel Blob:", err);
