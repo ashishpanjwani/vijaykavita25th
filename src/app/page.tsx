@@ -6,6 +6,7 @@ import { CountdownStrip } from "@/components/CountdownStrip";
 import { HeroSection } from "@/components/HeroSection";
 import { HostsFooter } from "@/components/HostsFooter";
 import { MilestonesSection } from "@/components/MilestonesSection";
+import { MusicPlayer } from "@/components/MusicPlayer";
 import { RsvpModal } from "@/components/RsvpModal";
 import { ScheduleSection } from "@/components/ScheduleSection";
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       </main>
 
       <RsvpModal isOpen={isRsvpOpen} onClose={() => setIsRsvpOpen(false)} />
+      <MusicPlayer />
     </>
   );
 }
